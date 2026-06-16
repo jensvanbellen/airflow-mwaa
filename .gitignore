@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[codz]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Environments
+.env
+.envrc
+.venv
+env/
+venv/
+
+# Testing / coverage
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.hypothesis/
+
+# Airflow runtime
+logs/
+airflow.db
+airflow.cfg
+standalone_admin_password.txt
+webserver_config.py
+airflow-webserver.pid
+
+# Keys / secrets
+*.pem
+*.key
+*.p8
+*.p12
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# uv
+.venv/
+uv.lock

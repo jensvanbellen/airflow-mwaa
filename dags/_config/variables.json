@@ -1,0 +1,7 @@
+{
+    "env": "dev",
+    "account": "nonprod",
+    "awsNetworkSubnet": "your-subnet-id",
+    "awsCluster": "your-cluster-name",
+    "awsRegionName": "your-region"
+}

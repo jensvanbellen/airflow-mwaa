@@ -1,0 +1,87 @@
+[project]
+name = "airflow-mwaa"
+version = "0.1.0"
+description = "Production Airflow 3 on AWS MWAA — custom operators, ECS/Fargate, dbt Cloud, Hightouch"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Core Airflow - Using 3.0.6 to match MWAA
+    # Note: Some providers need patching for Airflow 3.x compatibility
+    # The MWAA startup script applies patches automatically
+    "apache-airflow==3.0.6",
+    # Providers - versions pinned to match Airflow 3.0.6 constraints
+    "apache-airflow-providers-standard==1.6.0",
+    "apache-airflow-providers-amazon==9.12.0",
+    "apache-airflow-providers-dbt-cloud==4.4.2",
+    "apache-airflow-providers-slack==9.1.4",
+    "apache-airflow-providers-snowflake==6.4.0",
+    # Third-party providers (require startup script patches on MWAA)
+    "airflow-mcd==0.3.11",
+    "airflow-provider-fivetran-async==2.2.0",
+    "airflow-provider-hightouch==4.0.0",
+    # Utilities
+    "loguru==0.7.2"
+]
+
+[dependency-groups]
+dev = [
+    "pip-audit>=2.9.0",
+    "poethepoet>=0.37.0",
+    "pre-commit>=4.3.0",
+    "pyright>=1.1.405",
+    "pytest>=8.4.2",
+    "ruff>=0.13.1",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 155
+exclude = [
+    "plugins/sitecustomize.py",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # style stuff, whitespaces
+    "F",    # important pyflakes lints
+    "I",    # import sorting
+    # Note: AIR rules not enabled in CI - most issues are already fixed.
+    # airflow.sdk.Variable is intentionally NOT used: it's a different class from
+    # airflow.models.Variable and module-level Variable.get() calls must use the ORM
+    # version (which has DB access at parse time). Tests also mock airflow.models.Variable.
+]
+
+
+[tool.ruff.lint.isort]
+known-first-party = ["process_data"]
+combine-as-imports = false
+force-single-line = true
+lines-after-imports = 2
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+strict = ["**/*.py"]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+env_files = [".env"]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+
+# Keep poe tasks for convenient local development
+[tool.poe.tasks]
+fmt = "ruff format"
+lint = "ruff check --fix"
+test = "pytest"
+all = [ {ref="fmt"}, {ref="lint"}, {ref="test"} ]

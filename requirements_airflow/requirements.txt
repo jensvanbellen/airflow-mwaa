@@ -1,0 +1,30 @@
+# Requirements for Airflow 3.0.6 on MWAA
+# Note: The startup script patches airflow-mcd and airflow-provider-hightouch for Airflow 3.x compatibility
+--constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.0.6/constraints-3.12.txt"
+
+# Core Airflow with optional Sentry integration
+apache-airflow[sentry]
+
+# Standard provider (required in Airflow 3.x - many core operators moved here)
+apache-airflow-providers-standard
+
+# AWS provider (ECS operators, SSM/Secrets hooks, etc.)
+apache-airflow-providers-amazon
+
+# dbt Cloud provider
+apache-airflow-providers-dbt-cloud
+
+# Slack provider
+apache-airflow-providers-slack
+
+# Monte Carlo Data observability (patched by startup script for Airflow 3.x)
+airflow-mcd==0.3.11
+
+# Fivetran async provider (compatible with Airflow 3.x)
+airflow-provider-fivetran-async==2.2.0
+
+# Hightouch provider (patched by startup script for Airflow 3.x)
+airflow-provider-hightouch==4.0.0
+
+# Utilities
+loguru==0.7.2
