@@ -1,0 +1,11 @@
+airflow-mwaa
+Copyright 2026 Jens van Bellen
+
+This product includes portions derived from Apache Airflow, including the
+local Docker Compose configuration and the Slack webhook hook and operator.
+
+Apache Airflow
+Copyright 2016-2025 The Apache Software Foundation
+
+This product includes software developed at The Apache Software Foundation
+(http://www.apache.org/).

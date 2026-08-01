@@ -3,6 +3,7 @@ name = "airflow-mwaa"
 version = "0.1.0"
 description = "Production Airflow 3 on AWS MWAA — custom operators, ECS/Fargate, dbt Cloud, Hightouch"
 readme = "README.md"
+license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
 dependencies = [
     # Core Airflow - Using 3.0.6 to match MWAA

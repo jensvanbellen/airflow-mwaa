@@ -71,3 +71,8 @@ Run tests:
 ```bash
 uv run pytest unittests/ -v
 ```
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). This repository contains
+Apache Airflow-derived material; see [NOTICE](NOTICE) for attribution.
